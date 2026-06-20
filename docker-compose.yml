@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    container_name: nest-api
+    ports:
+      - '3001:3000'
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_USER: postgres
+      DATABASE_PASSWORD: password
+      DATABASE_NAME: nestdb
+
+  postgres:
+    image: postgres:17
+    container_name: nest-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: nestdb
+    ports:
+      - '5432:5432'
